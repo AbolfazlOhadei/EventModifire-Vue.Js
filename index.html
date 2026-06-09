@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/bootstrap.rtl.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Vue.js</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <h1 class="text-center display-5 fw-bold mb-3">Event Modifiers</h1>
+            <div id="app">
+                <div v-on:mousemove="MouseCoordinateViewer"
+                    class="glass p-4 rounded-5 container width-height-300 margin-buttom-10">
+                    <p class="text-center">stop and self</p>
+                    <p v-on:mousemove="Stop" class="glass"><span class="glass">Client x : {{ x }}</span></p>
+                    <p v-on:mousemove.stop class="glass"><span class="glass">Client y : {{ y }}</span></p>
+                    <p v-on:mousemove.self.stop class="glass"><span class="glass">Client y : {{ y }}</span></p>
+                </div>
+                <div class="glass p-4 rounded-5 margin-buttom-10">
+                    <p class="text-center">prevent</p>
+                    <form v-on:submit.prevent="Prevent">
+                        <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill">ارسال | Send</button>
+                    </form>
+                </div>
+                <div class="glass p-4 rounded-5 margin-buttom-10">
+                    <p class="text-center">capture</p>
+                    <div v-on:click.capture="Capture1" class="glass p-4 rounded-5">
+                        <p class="text-center">روی div کلیک کن | Click div</p>
+                        <button v-on:click.capture="Capture2" class="btn btn-primary w-100 py-2 rounded-pill">کلیک |
+                            Click Me</button>
+                    </div>
+                </div>
+                <div class="glass p-4 rounded-5 margin-buttom-10">
+                    <p class="text-center">once</p>
+                    <button v-on:click.once="Once" class="btn btn-primary w-100 py-2 rounded-pill">کلیک | Click
+                        Me</button>
+                </div>
+                <h1 class="text-center display-5 fw-bold mb-3">Key Modifiers</h1>
+                <div class="glass p-4 rounded-5 margin-buttom-10">
+                    <p class="text-center">All</p>
+                    <div class="glass p-4 rounded-5 margin-buttom-10">
+                        <input v-on:keyup="alert" type="text" class="form-control" placeholder="Text">
+                    </div>
+                </div>
+                <div class="glass p-4 rounded-5 margin-buttom-10">
+                    <p class="text-center">enter</p>
+                    <div class="glass p-4 rounded-5 margin-buttom-10">
+                        <input v-on:keyup.enter="alert" type="text" class="form-control" placeholder="Text">
+                    </div>
+                </div>
+                <div class="glass p-4 rounded-5 margin-buttom-10">
+                    <p class="text-center">ctrl and enter</p>
+                    <div class="glass p-4 rounded-5 margin-buttom-10">
+                        <input v-on:keydown.ctrl.enter="alert" type="text" class="form-control" placeholder="Text">
+                    </div>
+                </div>
+                <div class="glass p-4 rounded-5">
+                    <p class="text-center">ctrl</p>
+                    <div class="glass p-4 rounded-5 margin-buttom-10">
+                        <input v-on:keyup.17="alert" type="text" class="form-control" placeholder="Text">
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4 text-white-50 small">
+                ساخته شده توسط ابوالفضل اوحدی | Abolfazl Ohadei
+            </div>
+        </div>
+    </div>
+    <script src="assets/js/vue.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
